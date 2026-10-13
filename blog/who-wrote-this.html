@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Who wrote this? An agent guesses, and says how sure it is — Aalekh Bukhariya</title>
+<meta name="description" content="I hid the authors of 16 short answers written by people, ChatGPT, Gemini and Claude, and asked Claude to name them. Haiku got 69% against 25% chance, Opus got all 16, and both were far more modest about their guesses than they needed to be.">
 <link rel="stylesheet" href="../blog.css">
 </head>
 <body>
@@ -21,7 +22,212 @@
 
   <div class="post-meta">
     <span class="author">Aalekh Bukhariya</span>
+    <span class="sep">&middot;</span>
+    <span>9 October 2026</span>
+    <span class="sep">&middot;</span>
+    <span>7 min read</span>
   </div>
+
+  <div class="tldr">
+    <p>
+      <strong>TL;DR.</strong> I wanted to know something simple: if you hand Claude a short paragraph,
+      can it tell whether a person wrote it, or ChatGPT, or Gemini, or Claude itself? So I collected 16
+      short answers to Reddit questions, hid the authors, and asked. The small model, Claude Haiku 5.5,
+      got 33 of 48 guesses right over three tries, which is 69% when blind guessing would get you 25%.
+      The big one, Claude Opus 5.5, got all 16 right on its one try.
+    </p>
+    <p>
+      The part that surprised me most was that neither model ever mistook a person for a machine, and
+      both were far more modest about their guesses than they needed to be.
+    </p>
+  </div>
+
+  <h2>The experiment</h2>
+
+  <p>
+    I started with four questions from r/explainlikeimfive: why aluminum foil has a dull side, why chip
+    bags look half empty, what the deal is with curved TVs, and why lions, tigers and bears make such
+    popular mascots. The human answers came from the HC3 dataset, which saved real Reddit replies from
+    before ChatGPT existed, so I know for sure no AI was involved. The dataset stores text with odd
+    spacing, like &ldquo;did n&rsquo;t&rdquo;, so I joined it back together. I didn&rsquo;t touch a single
+    word, which is why gems like &ldquo;didn&rsquo;t came&rdquo; are still there.
+  </p>
+
+  <p>
+    Then I asked ChatGPT (the free default model on chatgpt.com), Gemini 3 and Claude Opus 5.5 the same
+    four questions. Each got the exact same instruction: answer in plain text, no headings or bullet
+    points, in about as many words as the human used. That kept every answer to a question at roughly
+    the same length, between 57 and 96 words. My first round from ChatGPT came back with emojis,
+    pictures and 400 words, because web search was switched on, so I threw it out and asked again.
+  </p>
+
+  <p>
+    A small script shuffled all 16 answers, labelled them s01 to s16, and stripped any formatting. I
+    opened a fresh incognito chat on claude.ai, uploaded that one file, and asked the judge to name an
+    author for each text, give a probability for every possible author, and explain its main clue in a
+    sentence. I never told it how many texts each author wrote. Haiku did this three times, each in a
+    new chat, and Opus did it once.
+  </p>
+
+  <h2>The scoreboard</h2>
+
+  <p>
+    People were the easy part. Haiku picked out every human answer in all three runs, 12 out of 12, and
+    it was right about Claude 9 times out of 12. ChatGPT and Gemini were where it struggled: it got each
+    of them right only half the time, mostly because it kept swapping one for the other. Opus,
+    meanwhile, didn&rsquo;t miss a thing.
+  </p>
+
+  <figure>
+    <img src="images/who-wrote-accuracy.png" alt="Bar chart of the share of texts each judge named correctly, by true author. Haiku: human 100%, Claude 75%, ChatGPT 50%, Gemini 50%. Opus: 100% for every author. A dashed line marks chance at 25%.">
+  </figure>
+
+  <p>
+    Haiku also wasn&rsquo;t very steady. Its three runs scored 13, 7 and 13 out of 16, so the same model
+    on the same texts swung from great to getting fewer than half right. Every one of its 15 mistakes was
+    one AI mistaken for another AI. The single hardest text was s08, Gemini&rsquo;s answer about curved
+    TVs, which Haiku got wrong in all three runs.
+  </p>
+
+  <h2>Unsure, but right</h2>
+
+  <p>
+    This was my favourite result. Every guess came with a confidence number, so I could check whether
+    &ldquo;I&rsquo;m 55% sure&rdquo; actually meant right about 55% of the time. It didn&rsquo;t. Both judges
+    were consistently more modest than they had any reason to be.
+  </p>
+
+  <figure>
+    <img src="images/who-wrote-calibration.png" alt="Chart of stated confidence against how often each judge was actually right. Haiku: about 40% stated gave 50% right over 30 calls, about 55% gave 100% over 15 calls, about 87% gave 100% over 3 calls. Opus: about 55% gave 100% over 12 calls, about 84% gave 100% over 4 calls. Every point sits above the perfect-calibration diagonal.">
+  </figure>
+
+  <p>
+    Whenever Haiku said it was somewhere between 50% and 79% sure, it was right all 15 times. Even its
+    shakiest guesses, the ones under 50%, came good half the time when it was claiming about 40%. Opus
+    never dropped below 50% and never missed. The only times either judge went above 80% were on human
+    answers, all seven of them correct. Neither one ever felt that sure about an AI text, even when it
+    nailed it.
+  </p>
+
+  <h2>How it worked out who wrote what</h2>
+
+  <p>
+    The humans gave themselves away by being human. For the foil answer, Opus pointed straight at the
+    &ldquo;grammar slips (&lsquo;didn&rsquo;t came&rsquo;) and a personal opener (&lsquo;I saw this in How
+    It&rsquo;s Made&rsquo;)&rdquo;. The models were never sloppy like that, so a typo or a personal aside
+    was almost a free point.
+  </p>
+
+  <p>
+    Telling the three AIs apart took more work, and this is where Opus pulled ahead. It noticed that
+    Gemini never used contractions: it wrote &ldquo;do not&rdquo; and &ldquo;you are&rdquo; where the others
+    wrote &ldquo;don&rsquo;t&rdquo; and &ldquo;you&rsquo;re&rdquo;. It called one Gemini answer a &ldquo;formal,
+    contraction-free single paragraph with long process sentences, matching the other Gemini-style
+    texts.&rdquo; ChatGPT liked to wrap up with a cheerful &ldquo;So, ...&rdquo; and an exclamation mark.
+    Claude leaned on homely analogies and a dry joke at the end, and the line &ldquo;Nobody&rsquo;s very
+    scared of a team called the Hamsters&rdquo; was flagged as Claude every single time.
+  </p>
+
+  <p>
+    The interesting part is how Opus used those habits. Its clues openly compare texts with each other,
+    as in &ldquo;match the Claude-style texts in the other topics.&rdquo; Rather than judging each paragraph
+    on its own, it sorted all 16 into four piles by style and then put a name on each pile. Haiku
+    spotted the missing contractions only once in three runs. Most of the time it just called the Gemini
+    answers &ldquo;formal&rdquo; or &ldquo;generic&rdquo;, words it also used for ChatGPT and Claude.
+  </p>
+
+  <figure>
+    <img src="images/who-wrote-every-guess.png" alt="Grid of every guess in every run. Rows are the 16 texts grouped by true author; columns are Haiku runs 1 to 3 and Opus. All human rows are correct. Haiku's mistakes are spread across the Claude, ChatGPT and Gemini rows, with run 2 wrong on most AI texts. Opus is correct on every row.">
+  </figure>
+
+  <p>
+    The grid above shows every guess. Haiku&rsquo;s run 2 was the messy one, getting most of the AI
+    answers wrong. Its most confident mistake, at 45%, was calling Gemini&rsquo;s curved TV answer Claude
+    because of its &ldquo;balanced, carefully built sentences that weigh both sides... in a polished
+    tone.&rdquo; In another run it called Claude&rsquo;s foil answer ChatGPT because it ended on
+    &ldquo;That&rsquo;s it!&rdquo;, which it thought was &ldquo;a chatty style typical of ChatGPT.&rdquo;
+  </p>
+
+  <p>
+    One more quirk: both judges labelled exactly four texts as each author in every single run, even
+    though I never said the split was even. And none of their clues mentioned em dashes, hedging, or the
+    fact that every answer was suspiciously close to the same length.
+  </p>
+
+  <h2>Does Claude know its own voice?</h2>
+
+  <p>
+    Mostly, yes, though it&rsquo;s a little too quick to claim things. Haiku recognised 9 of the 12
+    Claude answers, but it also said &ldquo;Claude&rdquo; four other times when the real author was Gemini
+    or ChatGPT. Opus got all four Claude answers right.
+  </p>
+
+  <p>
+    What gave Claude away wasn&rsquo;t some deep fingerprint. The two Claude answers Haiku got right every
+    time were the two that ended on a joke: the Hamsters line, and &ldquo;a bigger box just looks better
+    on the shelf.&rdquo; The other two Claude answers were plainer, and Haiku kept changing its mind about
+    them. So as far as these judges are concerned, Claude is the one with the punchline.
+  </p>
+
+  <p>
+    I&rsquo;d take this result with the most salt, though. I wrote the Claude answers with Opus 5.5, which
+    is the same model that later judged them.
+  </p>
+
+  <h2>What I got wrong</h2>
+
+  <p>
+    I wrote down my predictions before the first run, and the broad strokes held up. I guessed the human
+    answers would be easiest and that ChatGPT and Gemini would be hardest to tell apart, and that&rsquo;s
+    exactly what happened: more than half of Haiku&rsquo;s mistakes were those two being swapped. I also
+    guessed it would over-claim Claude, which it did, but only a little.
+  </p>
+
+  <p>
+    Where I was wrong, I was wrong in the same direction: I underestimated it. I expected 8 or 9 right
+    per run and Haiku averaged 11, while Opus got everything. I thought it would call about one human
+    answer &ldquo;AI&rdquo; each run, and it never did. Most of all, I expected it to be overconfident,
+    right about 75% of the time when it claimed 80% or more. Instead it was right every one of those
+    seven times. The one place I gave it too much credit was consistency: I thought about a third of its
+    AI labels would change between runs, but 10 of the 12 AI answers changed at least once.
+  </p>
+
+  <h2>A few grains of salt</h2>
+
+  <p>
+    This is a small experiment: 16 texts, four per author, three Haiku runs and a single Opus run.
+    Haiku&rsquo;s own scores ranged from 7 to 13 on identical texts, so one run proves very little, and
+    Opus&rsquo;s perfect score deserves a couple more tries before I&rsquo;d lean on it.
+  </p>
+
+  <p>
+    The judge had an easier job than a real detector would. It saw all 16 texts at once and could
+    compare them, and with exactly four per author it could sort them into tidy groups, which is exactly
+    what Opus did.
+  </p>
+
+  <p>
+    A few smaller things are worth knowing. ChatGPT&rsquo;s exact model isn&rsquo;t shown on the free tier,
+    so all I can say is that it was the default in October 2026, and Gemini was set to &ldquo;Gemini 3,
+    Auto, low&rdquo;. The Reddit answers could be in the models&rsquo; training data, though answers this
+    obscure probably aren&rsquo;t memorised. For the web chat I changed one line of the judge&rsquo;s
+    instructions, from saving a file to printing the answer.
+  </p>
+
+  <hr>
+
+  <h2>Where the data came from</h2>
+
+  <p>
+    The human answers are rows 693, 331, 197 and 107 of the
+    <a href="https://huggingface.co/datasets/Hello-SimpleAI/HC3">HC3 dataset&rsquo;s reddit_eli5 subset</a>,
+    introduced in
+    <a href="https://arxiv.org/abs/2301.07597">Guo et al. 2023, &ldquo;How Close is ChatGPT to Human
+    Experts?&rdquo;</a>. I made the charts myself from the judges&rsquo; answers with a short Python
+    script.
+  </p>
+
+  <p class="closing-note">* Writing polished with Claude</p>
 
 </div>
 </body>

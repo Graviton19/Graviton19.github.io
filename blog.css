@@ -77,6 +77,8 @@ h1 {
 /* ── Body copy ── */
 p {
   margin: 0 0 1.15em;
+  text-align: justify;
+  hyphens: auto;
 }
 
 a {
@@ -134,6 +136,17 @@ code {
   background: var(--quote-bg);
   padding: 1px 4px;
   border-radius: 3px;
+}
+
+/* ── Figures ── */
+figure {
+  margin: 1.6em 0 1.8em;
+}
+figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
 }
 
 /* ── Callout (TL;DR) ── */
