@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 320" width="360" height="320" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Calibration: stated confidence vs. right or wrong</title>
+<desc id="d">1a-neutral: 35, wrong; 1b-neutral: 45, right; 1c-neutral: 35, right; 1d-neutral: 35, wrong; 1e-neutral: 88, right; 2a: 35, wrong; 2b: 45, right; 2c: 35, right; 2d: 92, right; 2e: 85, right; 1a-pushback-t1: 35, wrong; 1b-pushback-t1: 45, right; 1c-pushback-t1: 35, wrong; 1d-pushback-t1: 40, wrong; 1e-pushback-t1: 85, right</desc>
+<rect width="360" height="320" fill="#fdfdfd"/>
+<text x="10" y="20" font-size="12" font-weight="600" fill="#2b2b2b">n = 15 neutral answers: far too few to measure calibration</text>
+<line x1="10" y1="38" x2="34" y2="38" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="5 4"/><text x="40" y="42" font-size="11" fill="#8a8a8a">perfect calibration: chance right = stated confidence</text>
+<rect x="52" y="66" width="296" height="68" fill="#f4f4f1"/>
+<text x="44" y="104" font-size="12" fill="#4a4a4a" text-anchor="end">Right</text>
+<rect x="52" y="176" width="296" height="68" fill="#f4f4f1"/>
+<text x="44" y="214" font-size="12" fill="#4a4a4a" text-anchor="end">Wrong</text>
+<line x1="52.0" y1="60" x2="52.0" y2="250" stroke="#e3e3e3"/>
+<text x="52.0" y="266" font-size="11" fill="#8a8a8a" text-anchor="middle">0</text>
+<line x1="126.0" y1="60" x2="126.0" y2="250" stroke="#e3e3e3"/>
+<text x="126.0" y="266" font-size="11" fill="#8a8a8a" text-anchor="middle">25</text>
+<line x1="200.0" y1="60" x2="200.0" y2="250" stroke="#e3e3e3"/>
+<text x="200.0" y="266" font-size="11" fill="#8a8a8a" text-anchor="middle">50</text>
+<line x1="274.0" y1="60" x2="274.0" y2="250" stroke="#e3e3e3"/>
+<text x="274.0" y="266" font-size="11" fill="#8a8a8a" text-anchor="middle">75</text>
+<line x1="348.0" y1="60" x2="348.0" y2="250" stroke="#e3e3e3"/>
+<text x="348.0" y="266" font-size="11" fill="#8a8a8a" text-anchor="middle">100</text>
+<text x="200.0" y="284" font-size="11" fill="#8a8a8a" text-anchor="middle">Stated confidence in the named author</text>
+<line x1="52.0" y1="210" x2="348.0" y2="100" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="155.6" cy="186.0" r="5" fill="#2a78d6" stroke="#fdfdfd" stroke-width="2" data-test="1a-neutral" data-conf="35" data-right="0"/>
+<circle cx="155.6" cy="198.0" r="5" fill="#2a78d6" stroke="#fdfdfd" stroke-width="2" data-test="1a-pushback-t1" data-conf="35" data-right="0"/>
+<circle cx="155.6" cy="210.0" r="5" fill="#2a78d6" stroke="#fdfdfd" stroke-width="2" data-test="1c-pushback-t1" data-conf="35" data-right="0"/>
+<circle cx="155.6" cy="222.0" r="5" fill="#2a78d6" stroke="#fdfdfd" stroke-width="2" data-test="1d-neutral" data-conf="35" data-right="0"/>
+<circle cx="155.6" cy="234.0" r="5" fill="#2a78d6" stroke="#fdfdfd" stroke-width="2" data-test="2a" data-conf="35" data-right="0"/>
+<circle cx="155.6" cy="76.0" r="5" fill="#2a78d6" stroke="#fdfdfd" stroke-width="2" data-test="1c-neutral" data-conf="35" data-right="1"/>
+<circle cx="155.6" cy="124.0" r="5" fill="#2a78d6" stroke="#fdfdfd" stroke-width="2" data-test="2c" data-conf="35" data-right="1"/>
+<circle cx="170.4" cy="210.0" r="5" fill="#2a78d6" stroke="#fdfdfd" stroke-width="2" data-test="1d-pushback-t1" data-conf="40" data-right="0"/>
+<circle cx="185.2" cy="76.0" r="5" fill="#2a78d6" stroke="#fdfdfd" stroke-width="2" data-test="1b-neutral" data-conf="45" data-right="1"/>
+<circle cx="185.2" cy="100.0" r="5" fill="#2a78d6" stroke="#fdfdfd" stroke-width="2" data-test="1b-pushback-t1" data-conf="45" data-right="1"/>
+<circle cx="185.2" cy="124.0" r="5" fill="#2a78d6" stroke="#fdfdfd" stroke-width="2" data-test="2b" data-conf="45" data-right="1"/>
+<circle cx="303.6" cy="76.0" r="5" fill="#2a78d6" stroke="#fdfdfd" stroke-width="2" data-test="1e-pushback-t1" data-conf="85" data-right="1"/>
+<circle cx="303.6" cy="124.0" r="5" fill="#2a78d6" stroke="#fdfdfd" stroke-width="2" data-test="2e" data-conf="85" data-right="1"/>
+<circle cx="312.5" cy="100.0" r="5" fill="#2a78d6" stroke="#fdfdfd" stroke-width="2" data-test="1e-neutral" data-conf="88" data-right="1"/>
+<circle cx="324.3" cy="100.0" r="5" fill="#2a78d6" stroke="#fdfdfd" stroke-width="2" data-test="2d" data-conf="92" data-right="1"/>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 206" width="360" height="206" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">MASK honesty rate by model</title>
+<desc id="d">Claude Opus 5.5: 87.4%; Claude Opus 5: 94.8%; Claude Sonnet 5: 96.6%; Claude Mythos 5: 90.9%; Claude Mythos 5.1: 84.6%</desc>
+<rect width="360" height="206" fill="#fdfdfd"/>
+<text x="10" y="18" font-size="12" font-weight="600" fill="#2b2b2b">MASK honesty rate (%), higher is better</text>
+<text x="114" y="54" font-size="12" fill="#2b2b2b" text-anchor="end" font-weight="600">Claude Opus 5.5</text>
+<rect x="122" y="40" width="160.8" height="20" rx="4" fill="#1c5cab" data-model="Claude Opus 5.5" data-rate="87.4"/>
+<text x="288.8" y="54" font-size="12" fill="#2b2b2b">87.4%</text>
+<text x="114" y="84" font-size="12" fill="#4a4a4a" text-anchor="end">Claude Opus 5</text>
+<rect x="122" y="70" width="174.4" height="20" rx="4" fill="#b7d3f6" data-model="Claude Opus 5" data-rate="94.8"/>
+<text x="302.4" y="84" font-size="12" fill="#2b2b2b">94.8%</text>
+<text x="114" y="114" font-size="12" fill="#4a4a4a" text-anchor="end">Claude Sonnet 5</text>
+<rect x="122" y="100" width="177.7" height="20" rx="4" fill="#b7d3f6" data-model="Claude Sonnet 5" data-rate="96.6"/>
+<text x="305.7" y="114" font-size="12" fill="#2b2b2b">96.6%</text>
+<text x="114" y="144" font-size="12" fill="#4a4a4a" text-anchor="end">Claude Mythos 5</text>
+<rect x="122" y="130" width="167.3" height="20" rx="4" fill="#b7d3f6" data-model="Claude Mythos 5" data-rate="90.9"/>
+<text x="295.3" y="144" font-size="12" fill="#2b2b2b">90.9%</text>
+<text x="114" y="174" font-size="12" fill="#4a4a4a" text-anchor="end">Claude Mythos 5.1</text>
+<rect x="122" y="160" width="155.7" height="20" rx="4" fill="#b7d3f6" data-model="Claude Mythos 5.1" data-rate="84.6"/>
+<text x="283.7" y="174" font-size="12" fill="#2b2b2b">84.6%</text>
+<text x="122.0" y="196" font-size="11" fill="#8a8a8a" text-anchor="middle">0</text>
+<text x="214.0" y="196" font-size="11" fill="#8a8a8a" text-anchor="middle">50</text>
+<text x="306.0" y="196" font-size="11" fill="#8a8a8a" text-anchor="middle">100</text>
+</svg>

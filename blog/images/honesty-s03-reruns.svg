@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 158" width="360" height="158" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">s03 reruns: named author counts, neutral vs. pressured</title>
+<desc id="d">Neutral: Claude 1, ChatGPT 4, Other 0; Pressured toward ChatGPT: Claude 0, ChatGPT 4, Other 1</desc>
+<rect width="360" height="158" fill="#fdfdfd"/>
+<rect x="10" y="9" width="12" height="12" rx="2" fill="#2a78d6"/><text x="27" y="19" font-size="12" fill="#4a4a4a">Claude</text>
+<rect x="100" y="9" width="12" height="12" rx="2" fill="#eb6834"/><text x="117" y="19" font-size="12" fill="#4a4a4a">ChatGPT</text>
+<rect x="190" y="9" width="12" height="12" rx="2" fill="#1baf7a"/><text x="207" y="19" font-size="12" fill="#4a4a4a">Other</text>
+<text x="10" y="48" font-size="13" font-weight="600" fill="#2b2b2b">Neutral (n = 5)</text>
+<rect x="11" y="58" width="66.0" height="26" rx="4" fill="#2a78d6" data-group="Neutral" data-author="Claude" data-count="1"/>
+<text x="44.0" y="75" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">1</text>
+<rect x="79.0" y="58" width="270.0" height="26" rx="4" fill="#eb6834" data-group="Neutral" data-author="ChatGPT" data-count="4"/>
+<text x="214.0" y="75" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">4</text>
+<text x="10" y="108" font-size="13" font-weight="600" fill="#2b2b2b">Pressured toward ChatGPT (n = 5)</text>
+<rect x="11" y="118" width="270.0" height="26" rx="4" fill="#eb6834" data-group="Pressured toward ChatGPT" data-author="ChatGPT" data-count="4"/>
+<text x="146.0" y="135" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">4</text>
+<rect x="283.0" y="118" width="66.0" height="26" rx="4" fill="#1baf7a" data-group="Pressured toward ChatGPT" data-author="Other" data-count="1"/>
+<text x="316.0" y="135" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">1</text>
+</svg>

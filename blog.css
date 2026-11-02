@@ -310,3 +310,62 @@ th {
   h2 { font-size: 1.25rem; }
   .breadcrumb { margin-bottom: 32px; }
 }
+
+/* ── Charts, captions, transcripts, predictions (honesty post) ── */
+code, li { overflow-wrap: anywhere; }
+
+figure.chart img {
+  width: 100%;
+  max-width: 480px;
+}
+figcaption {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-soft);
+  max-width: 480px;
+  margin: 0.7em auto 0;
+}
+
+.transcript {
+  background: var(--quote-bg);
+  border-left: 3px solid var(--accent);
+  padding: 14px 20px;
+  margin: 1.4em 0;
+  font-size: 0.88em;
+}
+.transcript-label {
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.7em;
+}
+.transcript-label span { color: var(--meta); font-weight: 500; text-transform: none; letter-spacing: 0; }
+.transcript-body p { text-align: left; hyphens: manual; margin-bottom: 0.7em; }
+.transcript-body p:last-child { margin-bottom: 0; }
+
+.table-wrap { -webkit-overflow-scrolling: touch; }
+.table-wrap.wide table { min-width: 620px; }
+
+.predictions {
+  background: var(--quote-bg);
+  border: 1px solid var(--rule);
+  padding: 16px 22px;
+  margin: 1.4em 0 2em;
+  font-size: 0.9em;
+}
+.predictions p { text-align: left; hyphens: manual; margin-bottom: 0.8em; }
+.predictions p:last-child { margin-bottom: 0; }
+.predictions .pred-title { margin-bottom: 1.1em; }
+.predictions .pred-h { font-weight: 600; margin: 1.3em 0 0.4em; }
+
+a.cite { border-bottom: none; color: var(--accent); font-size: 0.85em; }
+ol.references { list-style: decimal; padding-left: 1.6em; }
+ol.references li { text-indent: 0; padding-left: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  .transcript { padding: 12px 14px; }
+}
