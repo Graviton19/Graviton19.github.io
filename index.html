@@ -244,7 +244,7 @@
       <div class="affil">Master's in Computer Science &nbsp;·&nbsp; George Washington University</div>
 
       <p>
-        Hi! I’m a master’s student at George Washington University, and I am very interested in AI safety and alignment, mechanistic interpretability, and pluralistic alignment. My research interests include post-training and alignment of large language models, particularly how we can align LLMs to capture diverse and pluralistic human values, how we can avoid the homogeneity of responses that could arise from RLHF, and post-training more generally. I am also interested in applying deep learning to genomic sequence data. I am currently working with the Praxis Lab at George Washington University as a collaborator with Taslim Mahbub on techniques related to unsupervised elicitation of language models. Previously, I worked with <a href="https://kahuja.profiles.iiti.ac.in/">Dr. Kapil Ahuja</a> at the Mathematics of Data Science and Simulation lab in the Indian Institute of Technology Indore on DNA Gap prediction using Deep learning.
+        Hi! I’m a master’s student at George Washington University, and I am very interested in AI safety and alignment, mechanistic interpretability, and pluralistic alignment. My research interests include post-training and alignment of large language models, particularly how we can align LLMs to capture diverse and pluralistic human values, how we can avoid the homogeneity of responses that could arise from RLHF, and post-training more generally. I am also interested in applying deep learning to genomic sequence data. I am currently a Graduate Research Assistant at the Praxis Lab at George Washington University, working with Taslim Mahbub and Shi Feng on techniques related to unsupervised elicitation of language models. I am also a <a href="https://sparai.org/">SPAR</a> (Supervised Program for Alignment Research) fellow, studying how knowledge distillation can bias a student model's attribution behavior toward its teacher. Previously, I worked with <a href="https://kahuja.profiles.iiti.ac.in/">Dr. Kapil Ahuja</a> at the Mathematics of Data Science and Simulation lab in the Indian Institute of Technology Indore on DNA Gap prediction using Deep learning.
       </p>
 
       <div class="contact">
@@ -255,8 +255,8 @@
         <a href="AalekhBukhariyaCVR1.pdf">CV</a>
         <a href="blog.html">Blog</a>
         <a href="https://github.com/Graviton19">GitHub</a>
+        <a href="https://huggingface.co/AalekhB">Hugging Face</a>
         <a href="https://www.linkedin.com/in/aalekh-bukhariya-9a1544215">LinkedIn</a>
-        
       </div>
     </div>
   </div>
@@ -265,6 +265,24 @@
 
   <!-- ── Current Research ── -->
   <h2>Research</h2>
+
+  <div class="research-item">
+    <span class="rtitle">Expert Personas Reduce Verification Without Raising Confidence in Language Models</span>
+    <p>
+      Studied whether telling a language model it is an expert makes it skip checks it should perform. Gave Qwen3-8B multiple-choice questions with a paid option to consult a reference, varying only the system-prompt persona. An expert persona lowered the check rate by 8.5 points on MMLU and 7.6 points on MedQA and raised uncaught errors by 3.0 and 5.0 points, while accuracy and answer probabilities barely changed: the model checks less without becoming more confident. Traced the behavior to a single activation direction: adding it to a neutral prompt reproduces the full drop in checking, and removing it from the expert prompt restores much of it.
+    </p>
+    <div class="rlinks">
+      <a href="expert-personas-verification.pdf">paper</a>
+      <a href="blog/self-fulfilling-overconfidence.html">blog post</a>
+    </div>
+  </div>
+
+  <div class="research-item">
+    <span class="rtitle">Emergent Misalignment in VLMs: Transfer and Linear Directions</span>
+    <p>
+      Showed that LoRA fine-tuning Qwen2.5-VL-7B on risky financial advice, using text only, degrades safety on unseen image prompts. On VLGuard, harmful compliance rose from 33% to 48% (alignment &minus;15 points, 95% CI 10.9&ndash;19.9), while a matched benign fine-tune showed no effect. Extracted mean-difference misalignment directions and tested them with activation steering and ablation, controlled by random and refusal directions. Found that single linear directions neither induce nor remove the misalignment, on text or on images.
+    </p>
+  </div>
 
   <div class="research-item">
     <span class="rtitle">Mitigating the Hivemind: A Comparative Study of Methods for Increasing Diversity in Open-Ended LLM Generation</span>
@@ -313,28 +331,77 @@
   <div class="year">2026</div>
 
   <div class="pub">
-    <div class="ptitle">Unsupervised Elicitation of Language Models</div>
-    <div class="pauthors">with Taslim Mahbub</div>
-    <div class="pvenue">Praxis Lab, George Washington University &nbsp;·&nbsp; Research collaborator</div>
+    <div class="ptitle">SPAR Fellow: Distillation-Induced Teacher Attribution Bias</div>
+    <div class="pauthors">Mentors: Arush Tagade, Taslim Mahbub, Shi Feng</div>
+    <div class="pvenue"><a href="https://sparai.org/">Supervised Program for Alignment Research</a>, Praxis Lab, George Washington University &nbsp;·&nbsp; Sept 2026&ndash;Present</div>
     <div class="pabstract">
-      Working on techniques for unsupervised elicitation of language models, eliciting latent capabilities, values, and beliefs from pretrained models without relying on human-annotated labels.
+      Research project on distillation-induced teacher attribution bias, studying how knowledge distillation shapes a student model's attribution behavior toward its teacher model and whether biases inherited through distillation can be measured and mitigated.
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="ptitle">Graduate Research Assistant: Unsupervised Elicitation of Language Models</div>
+    <div class="pauthors">Supervisors: Taslim Mahbub, Shi Feng</div>
+    <div class="pvenue">Praxis Lab, George Washington University &nbsp;·&nbsp; July 2026&ndash;Present</div>
+    <div class="pabstract">
+      Working on techniques for unsupervised elicitation of language models, studying how to surface latent capabilities, values, and beliefs from pretrained models without labeled supervision. Building on coherence-based elicitation methods to evaluate when inferred labels recover genuine model knowledge versus reinforcing pretrained priors. The resulting paper on unsupervised elicitation is currently <i>under review</i>.
     </div>
   </div>
 
   <div class="year">2025</div>
 
   <div class="pub">
-    <div class="ptitle">Genomic Gap Prediction in DNA sequences using Language Models</div>
-    <div class="pauthors">under Dr. Kapil Ahuja</div>
-    <div class="pvenue">IIT Indore &nbsp;·&nbsp; Supervised research</div>
-    <div class="plinks">
-      <!-- <a href="#">abstract</a> -->
-      <!-- <a href="#">code</a> -->
-    </div>
+    <div class="ptitle">Research Intern: Genomic Gap Prediction in DNA Sequences using Language Models</div>
+    <div class="pauthors">Supervisor: <a href="https://kahuja.profiles.iiti.ac.in/">Dr. Kapil Ahuja</a></div>
+    <div class="pvenue">MODSS Lab, IIT Indore &nbsp;·&nbsp; Jan 2025&ndash;Jul 2025</div>
     <div class="pabstract">
-      In DNA sequences, after being extracted, they may contain unresolved sections, which are often replaced by ambiguous ‘N’s instead of the actual DNA bases (A, T, G, C). In this study, gap imputation is addressed using deep learning methods, including transformers and language modeling.
+      Applied transformers, LSTMs, AdaHessian, and ensemble methods to DNA gap prediction, framing missing genomic regions as a masked sequence prediction problem. Studied how large language models can be adapted for genetic data generation via masked sequence modelling. Contributed to a manuscript on genomic sequence imputation currently in preparation.
     </div>
   </div>
+
+  <hr>
+
+  <!-- Education -->
+  <h2>Education</h2>
+
+  <div class="pub">
+    <div class="ptitle">George Washington University, Washington, D.C., USA</div>
+    <div class="pvenue">M.S. in Computer Science &nbsp;·&nbsp; 2025&ndash;2027 &nbsp;·&nbsp; GPA: 4.0/4.0</div>
+    <div class="pabstract">
+      <i>Relevant coursework:</i> Design and Analysis of Algorithms; Computer System Architecture; Advanced Software Paradigms; Machine Learning; Neural Networks and Deep Learning; Robotics Vision and Perception.
+    </div>
+  </div>
+
+  <div class="pub">
+    <div class="ptitle">Indian Institute of Information Technology, Surat, Gujarat, India</div>
+    <div class="pvenue">B.Tech. in Computer Science and Engineering &nbsp;·&nbsp; 2021&ndash;2025 &nbsp;·&nbsp; GPA: 8.48/10</div>
+  </div>
+
+  <hr>
+
+  <!-- Honors -->
+  <h2>Honors and Awards</h2>
+
+  <ul class="misc">
+    <li>Google Code Jam 2022, Round 1, top 20%</li>
+    <li>National Stage Qualifier, International Mathematics Olympiad (IMO), 2019</li>
+    <li>3-star coder on CodeChef (max rating: 1650)</li>
+    <li><a href="https://bluedot.org/certification?id=recIh3o3SmP2IjWmV">BlueDot Technical AI Safety course</a></li>
+  </ul>
+
+  <hr>
+
+  <!-- Skills -->
+  <h2>Technical Skills</h2>
+
+  <ul class="misc">
+    <li><b>Languages:</b> Python, C, C++, JavaScript, SQL, Ruby, Crystal</li>
+    <li><b>ML / DL:</b> PyTorch, Hugging Face Transformers, TransformerLens, PEFT/LoRA, scikit-learn, NumPy, pandas, Matplotlib</li>
+    <li><b>LLM Systems:</b> LLM inference, fine-tuning workflows, hidden-state extraction, attention analysis, probing classifiers, evaluation pipelines</li>
+    <li><b>AI Safety / Interpretability:</b> AI alignment, AI control, self-improvement, unsupervised elicitation, hallucination detection, mechanistic interpretability, representation geometry, value elicitation, pluralistic alignment, response diversity evaluation</li>
+    <li><b>Backend / Web:</b> Django, Django REST Framework, Node.js, Express, React, REST APIs, MongoDB, PostgreSQL</li>
+    <li><b>Tools:</b> Git, Docker, Google Colab, Kaggle, Linux, Jupyter, Overleaf</li>
+  </ul>
 
 </div>
 </body>
