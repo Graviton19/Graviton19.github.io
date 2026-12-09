@@ -73,6 +73,15 @@ h1 {
 }
 .post-meta .author { color: var(--accent); }
 .post-meta .sep { margin: 0 8px; color: #cfcfcf; }
+.post-meta:has(+ .paper-link) { margin-bottom: 14px; }
+
+.paper-link {
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  color: var(--text-soft);
+  text-align: left;
+  margin: 0 0 32px;
+}
 
 /* ── Body copy ── */
 p {
