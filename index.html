@@ -267,6 +267,14 @@
   <h2>Research</h2>
 
   <div class="research-item">
+    <span class="rtitle">Emergent Misalignment in VLMs: Transfer and Linear Directions</span>
+    <span class="rstatus">ongoing</span>
+    <p>
+      Showed that LoRA fine-tuning Qwen2.5-VL-7B on risky financial advice, using text only, degrades safety on unseen image prompts. On VLGuard, harmful compliance rose from 33% to 48% (alignment &minus;15 points, 95% CI 10.9&ndash;19.9), while a matched benign fine-tune showed no effect. Extracted mean-difference misalignment directions and tested them with activation steering and ablation, controlled by random and refusal directions. Found that single linear directions neither induce nor remove the misalignment, on text or on images.
+    </p>
+  </div>
+
+  <div class="research-item">
     <span class="rtitle">Expert Personas Reduce Verification Without Raising Confidence in Language Models</span>
     <p>
       Studied whether telling a language model it is an expert makes it skip checks it should perform. Gave Qwen3-8B multiple-choice questions with a paid option to consult a reference, varying only the system-prompt persona. An expert persona lowered the check rate by 8.5 points on MMLU and 7.6 points on MedQA and raised uncaught errors by 3.0 and 5.0 points, while accuracy and answer probabilities barely changed: the model checks less without becoming more confident. Traced the behavior to a single activation direction: adding it to a neutral prompt reproduces the full drop in checking, and removing it from the expert prompt restores much of it.
@@ -278,15 +286,7 @@
   </div>
 
   <div class="research-item">
-    <span class="rtitle">Emergent Misalignment in VLMs: Transfer and Linear Directions</span>
-    <p>
-      Showed that LoRA fine-tuning Qwen2.5-VL-7B on risky financial advice, using text only, degrades safety on unseen image prompts. On VLGuard, harmful compliance rose from 33% to 48% (alignment &minus;15 points, 95% CI 10.9&ndash;19.9), while a matched benign fine-tune showed no effect. Extracted mean-difference misalignment directions and tested them with activation steering and ablation, controlled by random and refusal directions. Found that single linear directions neither induce nor remove the misalignment, on text or on images.
-    </p>
-  </div>
-
-  <div class="research-item">
     <span class="rtitle">Mitigating the Hivemind: A Comparative Study of Methods for Increasing Diversity in Open-Ended LLM Generation</span>
-    <span class="rstatus">ongoing</span>
     <p>
       The artificial Hivemind effect refers to the tendency of large language models to produce semantically similar outputs for open-ended queries, limiting their usefulness in creative, pluralistic, and exploratory tasks. This project studies whether culturally grounded examples can serve as a simple inference-time mechanism for diversifying LLM generations. We compare seven interventions, from sampling-level perturbations to a full generation-selection pipeline, across open-ended creative prompts and find a sharp intervention cliff: sampling-level and adapter-level methods do not produce significant diversity gains, while prompt-level in-context learning with culturally diverse examples produces immediate and large improvements. Stacking culturally diverse few-shot examples with cross-response n-gram repulsion and DPP subset selection achieves substantial gains in semantic diversity and effective distinct responses without training, guide models, or knowledge graphs.
     </p>
